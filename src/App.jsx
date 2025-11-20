@@ -6,22 +6,25 @@ export const App = () => {
 
   useEffect(()=> {
     fetch('https://itmp.sulla.hu/users')
-    .then(res => res.ok ? res.json() : [])
-    .then(tartalom => setAdatok(tartalom))
+    .then((res) => (res.ok ? res.json() : []))
+    .then((tartalom) => setAdatok(tartalom))
   },[])
+
   return (
     <div className="container">
       <div className="row m-5 p-5 border">
-        <ListaKomponens elemek = {adatok} />
+        <ListaKomponens elemek={adatok} />
       </div>
     </div>
   )
 };
 const ListaKomponens = ({elemek}) => {
+  return (
   <ol>
     {elemek.map((elem,index) => (
       <li key={index}>{elem.name} - {elem.email}</li>
     ))}
   </ol>
+  );
 }
 export default App
